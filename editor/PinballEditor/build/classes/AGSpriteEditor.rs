@@ -1,0 +1,1 @@
+AGTEdit.AGSpriteEditor

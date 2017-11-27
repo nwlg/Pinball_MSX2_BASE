@@ -1,0 +1,2 @@
+AGTEdit.AGEventEditor$AGEventDialog
+AGTEdit.AGEventEditor

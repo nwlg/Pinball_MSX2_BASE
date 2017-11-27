@@ -1,0 +1,10 @@
+AGTEdit.AGTComponents$AGObjectActions$AGObjectChooser
+AGTEdit.AGTEditor$1
+AGTEdit.AGTComponents$1
+AGTEdit.AGTComponents$AGObjectActions
+AGTEdit.AGTComponents$AGMenuActions
+AGTEdit.AGTComponents
+AGTEdit.AGTComponents$AGObjectListSelectionHandler
+AGTEdit.AGTComponents$AGDocumentListener
+AGTEdit.AGTComponents$2
+AGTEdit.AGTEditor

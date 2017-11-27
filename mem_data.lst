@@ -1,0 +1,132 @@
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2017.11.24 - 14:37:04]
+
+mem_data.asm
+Errors: 0
+
+       1   00:0000                      
+       2   00:0000                      		output	"mem_data.bin"
+       3   00:C000                      		
+       4   00:C000                      		org	#C000
+       5   00:C000                      
+       6   00:C000                      		
+       7   00:C000                      		
+       8   00:C000                      		
+       9   00:C000                      
+      10   00:C000  00 (2)              BallX			ds		2		; Ball X coordinate
+      11   00:C002  00 (2)              BallY			ds		2		; Ball Y coordinate
+      12   00:C004  00 (2)              BallVX			ds		2		; Ball X velocity
+      13   00:C006  00 (1)              BallVYlow		ds		1		; Ball Y velocity lowest byte
+      14   00:C007  00 (2)              BallVY			ds		2		; Ball Y velocity
+      15   00:C009                      
+      16   00:C009                      
+      17   00:C009                      
+      18   00:C009  00 (2)              MB_Var			ds		2
+      19   00:C00B                      
+      20   00:C00B  00 (256)            Sin_Table		ds		256
+      21   00:C10B                      
+      22   00:C10B                      		
+      23   00:C10B                      hmmc_str:	;from CPU to VRAM
+      24   00:C10B  00 00 00 00         			DW  #0000,#0000                                     ;dx,dy
+      25   00:C10F  60 00 A0 00         			DW  96,160           								;nx,ny
+      26   00:C113  00 00 F0            			DB  0,0,#F0			
+      27   00:C116                      
+      28   00:C116                      spr_attribs:
+      29   00:C116  20 20 00 00         		db	#20,#20,0,0
+      30   00:C11A                      left_flipper1_spr_attrib:
+      31   00:C11A  8A 16 04 00         		db	LeftFlipper1_Y,LeftFlipper1_X,#04,#00	
+      32   00:C11E                      right_flipper1_spr_attrib:
+      33   00:C11E  8A 32 18 00         		db	RightFlipper1_Y,RightFlipper1_X,#18,#00
+      34   00:C122                      		
+      35   00:C122                      		
+      36   00:C122                      		
+      37   00:C122  (00:0016)           LeftFlipper1_X		equ	#16
+      38   00:C122  (00:008A)           LeftFlipper1_Y		equ	#8A
+      39   00:C122  (00:0032)           RightFlipper1_X		equ	#32
+      40   00:C122  (00:008A)           RightFlipper1_Y		equ	#8A
+      41   00:C122                      ;LeftFlipper2_X		equ	
+      42   00:C122                      ;RightFlipper2_X	equ	
+      43   00:C122                      		
+      44   00:C122                      		
+      45   00:C122                      TableFlippers:	;number of plippers, x,y  ,x,y , .... x adds 128 if right flipper		
+      46   00:C122  02 16 8A B2 8A      				db	2,	LeftFlipper1_X,LeftFlipper1_Y	,RightFlipper1_X+128,RightFlipper1_Y
+      47   00:C127                      		
+      48   00:C127                      		
+      49   00:C127  00                  keypressed		db	0
+      50   00:C128  00                  LastKeysPressed	db	0
+      51   00:C129  00                  LeftPushed		db	0
+      52   00:C12A  00                  RightPushed		db	0
+      53   00:C12B  00                  LeftFlipper		db	0
+      54   00:C12C  00                  RightFlipper	db	0
+      55   00:C12D                      
+      56   00:C12D                      
+      57   00:C12D  00 00               TableData		dw		#0000
+      58   00:C12F  00 00               TableSlope		dw		#0000		
+      59   00:C131                      		
+      60   00:C131  00 00               MB_BVX		dw		#0000
+      61   00:C133  00 00               MB_BVY		dw		#0000	
+      62   00:C135  00                  MB_HackY	db		#00
+      63   00:C136  00                  MB_HackX	db		#00		
+      64   00:C137  00                  MB_HackPush	db		#00	
+      65   00:C138  00 00               MB_HackDir	dw		#0000
+      66   00:C13A  00 00               MB_HackJump	dw		#0000	
+      67   00:C13C                      
+      68   00:C13C                      
+      69   00:C13C                      BounceList:
+      70   00:C13C  (0010)              	incbin	"bouncers.dat"
+      71   00:C14C                      BounceListEnd:
+      72   00:C14C  04                  BounceNum:	db	(BounceListEnd-BounceList)/4
+
+    LABELS
+-------------------------------------------------
+00:0000C000 X BallX
+00:0000C002 X BallY
+00:0000C004 X BallVX
+00:0000C006 X BallVYlow
+00:0000C007 X BallVY
+00:0000C009 X MB_Var
+00:0000C00B X Sin_Table
+00:0000C10B X hmmc_str
+00:0000C116 X spr_attribs
+00:0000C11A X left_flipper1_spr_attrib
+00:0000C11E X right_flipper1_spr_attrib
+00:00000016   LeftFlipper1_X
+00:0000008A   LeftFlipper1_Y
+00:00000032   RightFlipper1_X
+00:0000008A   RightFlipper1_Y
+00:0000C122 X TableFlippers
+00:0000C127 X keypressed
+00:0000C128 X LastKeysPressed
+00:0000C129 X LeftPushed
+00:0000C12A X RightPushed
+00:0000C12B X LeftFlipper
+00:0000C12C X RightFlipper
+00:0000C12D X TableData
+00:0000C12F X TableSlope
+00:0000C131 X MB_BVX
+00:0000C133 X MB_BVY
+00:0000C135 X MB_HackY
+00:0000C136 X MB_HackX
+00:0000C137 X MB_HackPush
+00:0000C138 X MB_HackDir
+00:0000C13A X MB_HackJump
+00:0000C13C   BounceList
+00:0000C14C   BounceListEnd
+00:0000C14C X BounceNum
+
+
+ Output: mem_data.out
+-------------------------------------------------
+
+ Page: 00
+  Org: 0000C000  Size: *  Used: 00000000
+
+    No output
+
+ Output: mem_data.bin
+-------------------------------------------------
+
+ Page: 00
+  Org: 0000C000  Size: *  Used: 0000014D
+
+   Address   Length Align   Label
+   0000C000     333         BallX
