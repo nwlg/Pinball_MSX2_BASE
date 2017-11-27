@@ -42,7 +42,7 @@ RightFlipper1_Y		equ	#8A
 ;RightFlipper2_X	equ	
 		
 		
-TableFlippers:	;number of plippers, x,y  ,x,y , .... x adds 128 if right flipper		
+TableFlippers:	;number of plippers, x,y  ,x,y , .... x adds 128 if right flipper					;;;16x10	
 				db	2,	LeftFlipper1_X,LeftFlipper1_Y	,RightFlipper1_X+128,RightFlipper1_Y
 		
 		
@@ -53,6 +53,9 @@ RightPushed		db	0
 LeftFlipper		db	0
 RightFlipper	db	0
 
+LeftFlipperSlopeTablePointer 	dw	#0000
+RightFlipperSlopeTablePointer 	dw	#0000
+currentFlipperSlopeTablePointer dw	#0000
 
 TableData		dw		#0000
 TableSlope		dw		#0000		

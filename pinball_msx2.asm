@@ -190,10 +190,12 @@ updateFlippersSlopeTable:
 		add		hl,de
 		djnz	.loop
 .skip:		
+		ld		[LeftFlipperSlopeTablePointer],hl
+/*
 		;hl ready
 		ld		de,#0000 + (LeftFlipper1_Y*XSIZE) + LeftFlipper1_X		
 		call	copyBlock
-		
+*/		
 		
 		ld		hl,right_0		
 		ld		a,[RightFlipper]
@@ -207,14 +209,16 @@ updateFlippersSlopeTable:
 		djnz	.loop2
 .skip2:		
 		;hl ready
+/*		
 		ld		de,#0000 + (RightFlipper1_Y*XSIZE) + RightFlipper1_X
 		jp		copyBlock
-
+*/
+		ld		[RightFlipperSlopeTablePointer],hl
 
 		;ret
 
 
-
+/*
 ;hl - src
 ;de - dst
 copyBlock:
@@ -231,7 +235,7 @@ copyBlock:
 		djnz	.loop
 		
 		ret
-
+*/
 
 
 
@@ -425,9 +429,9 @@ MB_Bounce:
  add	hl,de				;hl = tabledata(or slopes)+ XSIZE*Y + X
  ld		a,[hl]
  or		a
- ret z					; Nothing touched, nothing to do
+ jp z,check_flippers_asbackground	; Nothing touched, nothing to do
  					    ; Zero (theoretically upwards) angle denotes unmasked area
- 
+comeback_flipper_background_touched: 
  push hl
  ld hl,(BallVX)			; Calculating the current angle of the ball's velocity
  add hl,hl
@@ -677,7 +681,71 @@ MB_PushOK:
  add hl,de
  ld (BallVY),hl
  ret
-				
+		
+
+
+
+check_flippers_asbackground:
+	ld hl,TableFlippers
+	ld a,[hl]
+	;or a
+	;ret	z				;no flippers, ... out! (optimize if there is always flippers)
+	ld	b,a					;one flipper at least!!!!!
+	inc	hl
+.loop:
+	ld a,(hl)				;x beware of bit 7
+	push	af				;;;;(*)
+
+	and	01111111b
+	;a=FX
+	ld	d,a
+	ld	a,[MB_HackX]
+	cp	d					
+	jr	nc,.out_of_area
+	sub	16					;flipper width 16 , !!WARNING ... flipper will never be x less than 16
+	cp	d
+	jr	nc,.out_of_area
+	;similar Y
+	inc	hl
+	ld  a,(hl)				;y flipper
+	ld	e,a
+	ld	a,[MB_HackY]
+	cp	e					
+	jr	nc,.out_of_area
+	sub	10					;flipper height 10 , !!WARNING ... flipper will never be y less than 10
+	cp	e
+	jr	nc,.out_of_area
+	;collision! so Ball([MB_HackX],[MB_HackY]) is within Flipper(x,x+16,y,y+10)
+	
+	ld	a,[MB_HackY]
+	sub	e			
+[4]	sla	a				;x16
+	ld	h,0
+	ld	l,a
+	ld	a,[MB_HackX]
+	sub	d
+	add	l				;so hl is offset inside the 16x12 flipper table
+	ex	de,hl			;save on hl
+	pop	af
+	bit	7,a
+	jr	z,.setLeftFlipperPointer
+	ld	hl,RightFlipperSlopeTablePointer
+	jr	.flipperPointerSet
+.setLeftFlipperPointer:	
+	ld	hl,LeftFlipperSlopeTablePointer
+.flipperPointerSet:
+	ld	[currentFlipperSlopeTablePointer],hl	
+	add	hl,de
+	ld	a,[hl]
+	jp	comeback_flipper_background_touched
+	
+.out_of_area:
+	pop	af
+	inc	hl
+	djnz .loop
+	ret
+
+		
 		
 		
 		

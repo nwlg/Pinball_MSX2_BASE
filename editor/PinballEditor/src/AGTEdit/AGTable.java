@@ -12,8 +12,8 @@ import org.w3c.dom.*;
 
 public class AGTable {
 
-	public static final int XSIZE = 96;
-	public static final int YSIZE = 160;
+	public static final int XSIZE = 128;//96;
+	public static final int YSIZE = 256;//160;
 	private String name;
 	private byte[] table;
 	private DefaultListModel objects = new DefaultListModel();

@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2017.11.24 - 14:37:04]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2017.11.27 - 16:34:16]
 
 mem_data.asm
 Errors: 0
@@ -47,7 +47,7 @@ Errors: 0
       42   00:C122                      ;RightFlipper2_X	equ	
       43   00:C122                      		
       44   00:C122                      		
-      45   00:C122                      TableFlippers:	;number of plippers, x,y  ,x,y , .... x adds 128 if right flipper		
+      45   00:C122                      TableFlippers:	;number of plippers, x,y  ,x,y , .... x adds 128 if right flipper					;;;16x10	
       46   00:C122  02 16 8A B2 8A      				db	2,	LeftFlipper1_X,LeftFlipper1_Y	,RightFlipper1_X+128,RightFlipper1_Y
       47   00:C127                      		
       48   00:C127                      		
@@ -58,23 +58,26 @@ Errors: 0
       53   00:C12B  00                  LeftFlipper		db	0
       54   00:C12C  00                  RightFlipper	db	0
       55   00:C12D                      
-      56   00:C12D                      
-      57   00:C12D  00 00               TableData		dw		#0000
-      58   00:C12F  00 00               TableSlope		dw		#0000		
-      59   00:C131                      		
-      60   00:C131  00 00               MB_BVX		dw		#0000
-      61   00:C133  00 00               MB_BVY		dw		#0000	
-      62   00:C135  00                  MB_HackY	db		#00
-      63   00:C136  00                  MB_HackX	db		#00		
-      64   00:C137  00                  MB_HackPush	db		#00	
-      65   00:C138  00 00               MB_HackDir	dw		#0000
-      66   00:C13A  00 00               MB_HackJump	dw		#0000	
-      67   00:C13C                      
-      68   00:C13C                      
-      69   00:C13C                      BounceList:
-      70   00:C13C  (0010)              	incbin	"bouncers.dat"
-      71   00:C14C                      BounceListEnd:
-      72   00:C14C  04                  BounceNum:	db	(BounceListEnd-BounceList)/4
+      56   00:C12D  00 00               LeftFlipperSlopeTablePointer 	dw	#0000
+      57   00:C12F  00 00               RightFlipperSlopeTablePointer 	dw	#0000
+      58   00:C131  00 00               currentFlipperSlopeTablePointer dw	#0000
+      59   00:C133                      
+      60   00:C133  00 00               TableData		dw		#0000
+      61   00:C135  00 00               TableSlope		dw		#0000		
+      62   00:C137                      		
+      63   00:C137  00 00               MB_BVX		dw		#0000
+      64   00:C139  00 00               MB_BVY		dw		#0000	
+      65   00:C13B  00                  MB_HackY	db		#00
+      66   00:C13C  00                  MB_HackX	db		#00		
+      67   00:C13D  00                  MB_HackPush	db		#00	
+      68   00:C13E  00 00               MB_HackDir	dw		#0000
+      69   00:C140  00 00               MB_HackJump	dw		#0000	
+      70   00:C142                      
+      71   00:C142                      
+      72   00:C142                      BounceList:
+      73   00:C142  (0010)              	incbin	"bouncers.dat"
+      74   00:C152                      BounceListEnd:
+      75   00:C152  04                  BounceNum:	db	(BounceListEnd-BounceList)/4
 
     LABELS
 -------------------------------------------------
@@ -100,18 +103,21 @@ Errors: 0
 00:0000C12A X RightPushed
 00:0000C12B X LeftFlipper
 00:0000C12C X RightFlipper
-00:0000C12D X TableData
-00:0000C12F X TableSlope
-00:0000C131 X MB_BVX
-00:0000C133 X MB_BVY
-00:0000C135 X MB_HackY
-00:0000C136 X MB_HackX
-00:0000C137 X MB_HackPush
-00:0000C138 X MB_HackDir
-00:0000C13A X MB_HackJump
-00:0000C13C   BounceList
-00:0000C14C   BounceListEnd
-00:0000C14C X BounceNum
+00:0000C12D X LeftFlipperSlopeTablePointer
+00:0000C12F X RightFlipperSlopeTablePointer
+00:0000C131 X currentFlipperSlopeTablePointer
+00:0000C133 X TableData
+00:0000C135 X TableSlope
+00:0000C137 X MB_BVX
+00:0000C139 X MB_BVY
+00:0000C13B X MB_HackY
+00:0000C13C X MB_HackX
+00:0000C13D X MB_HackPush
+00:0000C13E X MB_HackDir
+00:0000C140 X MB_HackJump
+00:0000C142   BounceList
+00:0000C152   BounceListEnd
+00:0000C152 X BounceNum
 
 
  Output: mem_data.out
@@ -126,7 +132,7 @@ Errors: 0
 -------------------------------------------------
 
  Page: 00
-  Org: 0000C000  Size: *  Used: 0000014D
+  Org: 0000C000  Size: *  Used: 00000153
 
    Address   Length Align   Label
-   0000C000     333         BallX
+   0000C000     339         BallX
