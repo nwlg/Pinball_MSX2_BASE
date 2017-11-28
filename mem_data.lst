@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2017.11.27 - 16:34:16]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2017.11.28 - 14:26:08]
 
 mem_data.asm
 Errors: 0
@@ -53,10 +53,10 @@ Errors: 0
       48   00:C127                      		
       49   00:C127  00                  keypressed		db	0
       50   00:C128  00                  LastKeysPressed	db	0
-      51   00:C129  00                  LeftPushed		db	0
-      52   00:C12A  00                  RightPushed		db	0
-      53   00:C12B  00                  LeftFlipper		db	0
-      54   00:C12C  00                  RightFlipper	db	0
+      51   00:C129  00                  LeftFlipper		db	0
+      52   00:C12A  00                  RightFlipper	db	0
+      53   00:C12B  00                  LeftPushed		db	0
+      54   00:C12C  00                  RightPushed		db	0
       55   00:C12D                      
       56   00:C12D  00 00               LeftFlipperSlopeTablePointer 	dw	#0000
       57   00:C12F  00 00               RightFlipperSlopeTablePointer 	dw	#0000
@@ -99,10 +99,10 @@ Errors: 0
 00:0000C122 X TableFlippers
 00:0000C127 X keypressed
 00:0000C128 X LastKeysPressed
-00:0000C129 X LeftPushed
-00:0000C12A X RightPushed
-00:0000C12B X LeftFlipper
-00:0000C12C X RightFlipper
+00:0000C129 X LeftFlipper
+00:0000C12A X RightFlipper
+00:0000C12B X LeftPushed
+00:0000C12C X RightPushed
 00:0000C12D X LeftFlipperSlopeTablePointer
 00:0000C12F X RightFlipperSlopeTablePointer
 00:0000C131 X currentFlipperSlopeTablePointer

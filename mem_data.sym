@@ -16,10 +16,10 @@ RightFlipper1_Y: equ 0000008Ah
 TableFlippers: equ 0000C122h
 keypressed: equ 0000C127h
 LastKeysPressed: equ 0000C128h
-LeftPushed: equ 0000C129h
-RightPushed: equ 0000C12Ah
-LeftFlipper: equ 0000C12Bh
-RightFlipper: equ 0000C12Ch
+LeftFlipper: equ 0000C129h
+RightFlipper: equ 0000C12Ah
+LeftPushed: equ 0000C12Bh
+RightPushed: equ 0000C12Ch
 LeftFlipperSlopeTablePointer: equ 0000C12Dh
 RightFlipperSlopeTablePointer: equ 0000C12Fh
 currentFlipperSlopeTablePointer: equ 0000C131h

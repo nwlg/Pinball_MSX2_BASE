@@ -48,10 +48,10 @@ TableFlippers:	;number of plippers, x,y  ,x,y , .... x adds 128 if right flipper
 		
 keypressed		db	0
 LastKeysPressed	db	0
-LeftPushed		db	0
-RightPushed		db	0
 LeftFlipper		db	0
 RightFlipper	db	0
+LeftPushed		db	0
+RightPushed		db	0
 
 LeftFlipperSlopeTablePointer 	dw	#0000
 RightFlipperSlopeTablePointer 	dw	#0000

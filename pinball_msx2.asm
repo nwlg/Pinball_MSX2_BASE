@@ -534,7 +534,7 @@ MB_SkipB:
 MB_NoBounce:
  pop hl
  ld a,(hl)				; Var = BallVX * Sin(Angle) / 2
-;;;;;;;;;;;;;;;;;;;;;; ld (MB_HackAngle+1),a				;;;this is for flippers!
+;;;;;;;;;;;;;;;;;;;;;; ld (MB_HackAngle+1),a				;;;this is for the flippers!
  ld e,a
  push hl
  ld bc,(BallVX)
@@ -582,9 +582,19 @@ MB_NoBounce:
  
  ;;;flippers
  ld a,(hl)
- add a,64
- and 128
- rlca
+ ;;;;;;;;;;add a,64
+ ;;;;;;;;;;and 128
+ ;;;;;;;;;;rlca
+ cp	64
+ jr.	c,.above_flipper
+ cp 192
+ jr.    nc,.above_flipper
+ xor	a
+ jr		.cont_above_flipper
+.above_flipper:
+ ld		a,1
+.cont_above_flipper:
+ 
  ld (MB_HackPush),a	; A is 1 if the surface touched is pointing downwards
  ld hl,TableFlippers	; Handling collision with flippers
  ld b,(hl)
@@ -652,7 +662,7 @@ MB_HackAngle:
  cp 4
  ret z
  inc hl					; No force exerted if the flipper is moving away from the ball
- inc hl
+ inc hl					;;; Left or Right Flipper pushed vars are here!!
  ld a,(hl)
  ld h,0					; If the flipper is being pushed, A will be 1, otherwise 0
  or a
@@ -686,6 +696,8 @@ MB_PushOK:
 
 
 check_flippers_asbackground:
+	;;;;;;;;;;;;push	hl	;(**)
+
 	ld hl,TableFlippers
 	ld a,[hl]
 	;or a
@@ -695,13 +707,13 @@ check_flippers_asbackground:
 .loop:
 	ld a,(hl)				;x beware of bit 7
 	push	af				;;;;(*)
-
+	push	hl
 	and	01111111b
 	;a=FX
 	ld	d,a
 	ld	a,[MB_HackX]
 	cp	d					
-	jr	nc,.out_of_area
+	jr	c,.out_of_area
 	sub	16					;flipper width 16 , !!WARNING ... flipper will never be x less than 16
 	cp	d
 	jr	nc,.out_of_area
@@ -711,12 +723,13 @@ check_flippers_asbackground:
 	ld	e,a
 	ld	a,[MB_HackY]
 	cp	e					
-	jr	nc,.out_of_area
+	jr	c,.out_of_area
 	sub	10					;flipper height 10 , !!WARNING ... flipper will never be y less than 10
 	cp	e
 	jr	nc,.out_of_area
 	;collision! so Ball([MB_HackX],[MB_HackY]) is within Flipper(x,x+16,y,y+10)
 	
+	pop	hl			;get rid of previous push
 	ld	a,[MB_HackY]
 	sub	e			
 [4]	sla	a				;x16
@@ -725,23 +738,28 @@ check_flippers_asbackground:
 	ld	a,[MB_HackX]
 	sub	d
 	add	l				;so hl is offset inside the 16x12 flipper table
+	ld	l,a
 	ex	de,hl			;save on hl
 	pop	af
 	bit	7,a
 	jr	z,.setLeftFlipperPointer
-	ld	hl,RightFlipperSlopeTablePointer
+	ld	hl,[RightFlipperSlopeTablePointer]
 	jr	.flipperPointerSet
 .setLeftFlipperPointer:	
-	ld	hl,LeftFlipperSlopeTablePointer
+	ld	hl,[LeftFlipperSlopeTablePointer]
 .flipperPointerSet:
 	ld	[currentFlipperSlopeTablePointer],hl	
 	add	hl,de
 	ld	a,[hl]
+	or		a
+	ret		z			;original ret 
+	;HL is pointing at the right value!!! (no the slopes table but the flippers slopes constants)
 	jp	comeback_flipper_background_touched
 	
 .out_of_area:
+	pop	hl
 	pop	af
-	inc	hl
+[2]	inc	hl
 	djnz .loop
 	ret
 
