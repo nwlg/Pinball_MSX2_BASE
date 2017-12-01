@@ -215,7 +215,7 @@ updateFlippersSlopeTable:
 */
 		ld		[RightFlipperSlopeTablePointer],hl
 
-		;ret
+		ret
 
 
 /*
